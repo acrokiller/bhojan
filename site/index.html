@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F1F4EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101714" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Keep a bank of dishes with their ingredients, plan dinners for the week, and get a shopping list.">
+<title>Bhojan</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <h1 class="brand">Bhojan</h1>
+    <nav aria-label="Sections">
+      <a href="#plan" data-nav="plan">Plan</a>
+      <a href="#recipes" data-nav="recipes">Recipes</a>
+      <a href="#shop" data-nav="shop">Shopping</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="banner" class="banner" role="alert" hidden></div>
+
+  <section id="v-plan" class="view" hidden>
+    <div class="head">
+      <div><p class="eyebrow">Dinners for</p><h2 id="weekLabel"></h2></div>
+      <div class="btnrow">
+        <button class="btn" id="prev" aria-label="Previous week">&larr; Prev</button>
+        <button class="btn" id="thisWeek">This week</button>
+        <button class="btn" id="next" aria-label="Next week">Next &rarr;</button>
+      </div>
+    </div>
+    <p class="summary" id="planSummary"></p>
+    <ol class="days" id="planRows"></ol>
+    <div class="actions">
+      <button class="btn primary" id="fill">Fill empty nights</button>
+      <button class="btn" id="clear">Clear week</button>
+    </div>
+  </section>
+
+  <section id="v-recipes" class="view" hidden>
+    <div class="head">
+      <div><p class="eyebrow" id="recCount">Recipe bank</p><h2>Dishes</h2></div>
+      <button class="btn primary" id="addRec">Add a dish</button>
+    </div>
+    <form class="form" id="recForm" hidden autocomplete="off">
+      <label for="recName">Dish name
+        <input type="text" id="recName" maxlength="120" placeholder="Chicken curry">
+      </label>
+      <label for="recIngs">Ingredients
+        <span class="hint">One per line. Amounts are optional: "2 onions", "500 g chicken", "ginger".</span>
+        <textarea id="recIngs" maxlength="4000" spellcheck="false" placeholder="500 g chicken&#10;2 onions&#10;3 cloves garlic&#10;1 can tomatoes&#10;ginger"></textarea>
+      </label>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save dish</button>
+        <button class="btn" type="button" id="cancelRec">Cancel</button>
+      </div>
+    </form>
+    <div class="tools"><input type="search" id="recSearch" placeholder="Search dishes or ingredients" aria-label="Search dishes"></div>
+    <div class="list" id="recList"></div>
+
+    <div class="data">
+      <h3>Your data</h3>
+      <p>Dishes and plans are saved on this phone only. Download a backup now and then, or to move to a new phone.</p>
+      <div class="btnrow">
+        <button class="btn" id="backupBtn">Download backup</button>
+        <button class="btn" id="restoreBtn">Restore from backup</button>
+        <button class="btn" id="removeExamples" hidden>Remove example dishes</button>
+      </div>
+      <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+    </div>
+  </section>
+
+  <section id="v-shop" class="view" hidden>
+    <div class="head">
+      <div><p class="eyebrow">Shopping for</p><h2 id="shopWeek"></h2></div>
+      <button class="btn" id="copyList">Copy list</button>
+    </div>
+    <textarea class="copybox" id="copyBox" hidden readonly aria-label="Shopping list text"></textarea>
+    <div id="shopBody"></div>
+  </section>
+</main>
+<div id="toast" role="status" hidden></div>
+
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
